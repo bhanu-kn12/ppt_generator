@@ -1,0 +1,30 @@
+modules:
+  confluence:contentAction:
+    - key: convert-to-ppt-hello-world-content-action
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Convert-to-PPT
+
+  function:
+    - key: resolver
+      handler: resolvers/index.handler #index.handler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:confluence-content.summary
+    - read:page:confluence
+    - read:confluence-content.all
+    - read:jira-work
+
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/13184abb-6ca1-4991-9dfe-71b2159ca263
